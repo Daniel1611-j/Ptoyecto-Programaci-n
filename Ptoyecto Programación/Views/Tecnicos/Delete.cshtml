@@ -1,0 +1,27 @@
+﻿@model Proyecto_Programación.Models.Tecnico
+
+@{
+    ViewBag.Title = "Eliminar Técnico";
+}
+
+<h2>Eliminar Técnico</h2>
+
+<h3>¿Desea eliminar este técnico?</h3>
+
+<div>
+    <hr />
+
+    <dl class="dl-horizontal">
+        <dt>Nombre</dt>
+        <dd>@Model.Nombre</dd>
+
+        <dt>Especialidad</dt>
+        <dd>@Model.Especialidad</dd>
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Tecnicos", new { id = Model.TecnicoID }, FormMethod.Post, null))
+    {
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+    }
+</div>

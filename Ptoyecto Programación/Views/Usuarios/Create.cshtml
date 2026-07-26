@@ -1,0 +1,37 @@
+﻿@model Proyecto_Programación.Models.Usuario
+
+@{
+    ViewBag.Title = "Nuevo Usuario";
+}
+
+<h2>Nuevo Usuario</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label>Nombre</label><br />
+        @Html.TextBoxFor(m => m.Nombre)
+    </div>
+
+    <br />
+
+    <div>
+        <label>Correo Electrónico</label><br />
+        @Html.TextBoxFor(m => m.CorreoElectronico)
+    </div>
+
+    <br />
+
+    <div>
+        <label>Teléfono</label><br />
+        @Html.TextBoxFor(m => m.Telefono)
+    </div>
+
+    <br />
+
+    <input type="submit" value="Guardar" class="btn btn-success" />
+
+    @Html.ActionLink("Regresar", "Index")
+}

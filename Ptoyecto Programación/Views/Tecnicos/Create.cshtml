@@ -1,0 +1,24 @@
+﻿@model Proyecto_Programación.Models.Tecnico
+
+@{
+    ViewBag.Title = "Nuevo Técnico";
+}
+
+<h2>Nuevo Técnico</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group">
+        <label>Nombre</label>
+        @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Especialidad</label>
+        @Html.TextBoxFor(m => m.Especialidad, new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <input type="submit" value="Guardar" class="btn btn-primary" />
+}

@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Proyecto_Programación.Models.Usuario>
+
+@{
+    ViewBag.Title = "Usuarios";
+}
+
+<h2>Lista de Usuarios</h2>
+
+<p>
+    @Html.ActionLink("Nuevo Usuario", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.CorreoElectronico</td>
+            <td>@item.Telefono</td>
+
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = item.UsuarioID })
+                |
+                @Html.ActionLink("Eliminar", "Delete", new { id = item.UsuarioID })
+            </td>
+        </tr>
+    }
+
+</table>

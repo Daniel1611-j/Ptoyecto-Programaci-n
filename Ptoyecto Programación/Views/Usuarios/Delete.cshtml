@@ -1,0 +1,39 @@
+﻿@model Proyecto_Programación.Models.Usuario
+
+@{
+    ViewBag.Title = "Eliminar Usuario";
+}
+
+<h2>Eliminar Usuario</h2>
+
+<h3>¿Desea eliminar este usuario?</h3>
+
+<div>
+
+    <p>
+        <strong>Nombre:</strong>
+        @Model.Nombre
+    </p>
+
+    <p>
+        <strong>Correo:</strong>
+        @Model.CorreoElectronico
+    </p>
+
+    <p>
+        <strong>Teléfono:</strong>
+        @Model.Telefono
+    </p>
+
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.UsuarioID)
+
+    <input type="submit" value="Eliminar" class="btn btn-danger" />
+
+    @Html.ActionLink("Cancelar", "Index")
+}

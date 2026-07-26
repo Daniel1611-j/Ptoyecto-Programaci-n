@@ -1,0 +1,31 @@
+﻿@model Proyecto_Programación.Models.Equipo
+
+@{
+    ViewBag.Title = "Eliminar Equipo";
+}
+
+<h2>Eliminar Equipo</h2>
+
+<h3>¿Desea eliminar este equipo?</h3>
+
+<div>
+    <hr />
+
+    <dl class="dl-horizontal">
+        <dt>Tipo de Equipo</dt>
+        <dd>@Model.TipoEquipo</dd>
+
+        <dt>Modelo</dt>
+        <dd>@Model.Modelo</dd>
+
+        <dt>Usuario ID</dt>
+        <dd>@Model.UsuarioID</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(m => m.EquipoID)
+
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+    }
+</div>

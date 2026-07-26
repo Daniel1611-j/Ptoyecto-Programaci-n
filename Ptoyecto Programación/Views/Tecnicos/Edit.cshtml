@@ -1,0 +1,26 @@
+﻿@model Proyecto_Programación.Models.Tecnico
+
+@{
+    ViewBag.Title = "Editar Técnico";
+}
+
+<h2>Editar Técnico</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.TecnicoID)
+
+    <div class="form-group">
+        <label>Nombre</label>
+        @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Especialidad</label>
+        @Html.TextBoxFor(m => m.Especialidad, new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <input type="submit" value="Actualizar" class="btn btn-success" />
+}
